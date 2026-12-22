@@ -10,10 +10,7 @@ Group:		Graphics
 URL:		https://goodies.xfce.org/projects/applications/ristretto
 Source0:	http://archive.xfce.org/src/apps/%{name}/%{url_ver}/%{name}-%{version}.tar.bz2
 
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
+BuildRequires:	meson
 BuildRequires:	make
 BuildRequires:	intltool
 BuildRequires:	pkgconfig(gtk+-3.0)
@@ -47,12 +44,12 @@ Xfce desktop environment.
 
 %build
 #NOCONFIGURE=1 ./autogen.sh
-%configure
+%meson
 
-%make_build
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 desktop-file-install \
 	--add-only-show-in="XFCE" \
@@ -61,7 +58,7 @@ desktop-file-install \
 %find_lang %{name} --with-gnome
 
 %files -f %{name}.lang
-%doc AUTHORS README* ChangeLog
+%doc AUTHORS README*
 %{_bindir}/%{name}
 %{_datadir}/applications/*.desktop
 %{_datadir}/metainfo/org.xfce.ristretto.appdata.xml
